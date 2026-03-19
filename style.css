@@ -1,0 +1,186 @@
+body {
+    background-color: #fff5e6;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.container {
+    text-align: center;
+    max-width: 600px;
+    padding: 20px;
+}
+
+.mensaje h1 {
+    color: #b48608;
+    font-size: 1.8rem;
+}
+
+.firma {
+    display: block;
+    margin-top: 10px;
+    font-weight: bold;
+    font-style: italic;
+}
+
+.arbol-container {
+    position: relative;
+    margin: 50px auto;
+    width: 250px;
+    height: 300px;
+}
+
+/* COPA MEJORADA */
+.copa {
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+
+    /* profundidad real */
+    background: 
+        radial-gradient(circle at 30% 30%, #fff9c4 0%, transparent 40%),
+        radial-gradient(circle at 70% 70%, #fdd835 0%, transparent 50%),
+        radial-gradient(circle, #fbc02d, #f57f17);
+
+    /* sombras y luz */
+    box-shadow: 
+        inset -25px -25px 50px rgba(0,0,0,0.25),
+        inset 25px 25px 50px rgba(255,255,255,0.35),
+        0 0 70px rgba(255, 215, 0, 0.9);
+
+    animation: brillo 4s infinite ease-in-out;
+}
+
+/* textura interna */
+.copa::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image: radial-gradient(#ffd54f 1px, transparent 1px);
+    background-size: 10px 10px;
+    opacity: 0.25;
+}
+
+/* flores */
+.flor {
+    z-index:2;
+    position: absolute;
+    font-size: 28px;
+    animation: flotar 3s infinite ease-in-out;
+    transition: transform 0.3s;
+}
+
+/* tronco mejorado */
+.tronco {
+    width: 40px;
+    height: 120px;
+    background: linear-gradient(to bottom, #6d4c41, #3e2723);
+    margin: 0 auto;
+    border-radius: 10px;
+    margin-top: -20px;
+    box-shadow: inset 0 5px 10px rgba(0,0,0,0.3);
+}
+
+/* animación flores */
+@keyframes flotar {
+    0%   { transform: translateY(0px) rotate(0deg) scale(1); }
+    50%  { transform: translateY(-10px) rotate(3deg) scale(1.05); }
+    100% { transform: translateY(0px) rotate(0deg) scale(1); }
+}
+
+/* brillo de la copa */
+@keyframes brillo {
+    0% { box-shadow: 0 0 40px rgba(255, 215, 0, 0.6); }
+    50% { box-shadow: 0 0 90px rgba(255, 215, 0, 1); }
+    100% { box-shadow: 0 0 40px rgba(255, 215, 0, 0.6); }
+}
+
+/* partículas*/
+.particula {
+    z-index:1;
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: radial-gradient(circle, #fff59d, gold);
+    border-radius: 50%;
+    opacity: 0;
+    pointer-events: none;
+
+    animation: subir 4s linear forwards;
+}
+
+@keyframes subir {
+    0% {
+        transform: translateY(0px) scale(0.5);
+        opacity: 0;
+    }
+    20% {
+        opacity: 1;
+    }
+    80% {
+        opacity: 0.8;
+    }
+    100% {
+        transform: translateY(-220px) scale(1.2);
+        opacity: 0;
+    }
+}
+
+.contador {
+    margin-top: 30px;
+    color: #555;
+}
+
+.reloj {
+    font-size: 1.2rem;
+    font-weight: bold;
+    border-top: none;
+    margin-top:5px;
+    padding-top: 10px;
+}
+
+#pantallaInicio {
+    position: fixed;
+    width: 100%;
+    height: 100vh;
+    background: linear-gradient(#fff5e6, #ffe082);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+}
+
+.regalo {
+    font-size: 80px;
+    cursor: pointer;
+    text-align: center;
+    animation: latido 1.5s infinite;
+}
+
+.regalo p {
+    font-size: 16px;
+    margin-top: 10px;
+}
+
+@keyframes latido {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+/* Animación al abrir */
+.abrir {
+    animation: abrirRegalo 0.6s forwards;
+}
+
+@keyframes abrirRegalo {
+    0% { transform: scale(1) rotate(0deg); opacity: 1; }
+    100% { transform: scale(2) rotate(20deg); opacity: 0; }
+}
